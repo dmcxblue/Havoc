@@ -193,7 +193,7 @@ bool Packager::DispatchInitConnection( Util::Packager::PPackage Package )
                     QString Resolved;
 
                     if ( QFileInfo::exists( Entry ) ) {
-                        Resolved = Entry;
+                        Resolved = QFileInfo( Entry ).absoluteFilePath();
                     } else if ( QFileInfo::exists( QDir( AppDir ).filePath( Entry ) ) ) {
                         Resolved = QDir( AppDir ).filePath( Entry );
                     } else if ( QFileInfo::exists( QDir( ParentDir ).filePath( Entry ) ) ) {
