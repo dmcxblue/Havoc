@@ -60,6 +60,11 @@ SSP_LOG_HELP = """ssplog
 
 def sspinstall(demonID, *params):
     demon = Demon(demonID)
+
+    if demon.ProcessArch == "x86":
+        demon.ConsoleWrite(demon.CONSOLE_ERROR, "sspinstall BOF is x64-only")
+        return
+
     packer = Packer()
     setppl = False
     for p in params:
@@ -78,6 +83,11 @@ def sspinstall(demonID, *params):
 
 def sspremove(demonID, *params):
     demon = Demon(demonID)
+
+    if demon.ProcessArch == "x86":
+        demon.ConsoleWrite(demon.CONSOLE_ERROR, "sspremove BOF is x64-only")
+        return
+
     packer = Packer()
     extras = []
     for p in params:
@@ -100,6 +110,11 @@ def sspremove(demonID, *params):
 
 def sspstatus(demonID, *params):
     demon = Demon(demonID)
+
+    if demon.ProcessArch == "x86":
+        demon.ConsoleWrite(demon.CONSOLE_ERROR, "sspstatus BOF is x64-only")
+        return
+
     if len(params) > 0:
         demon.ConsoleWrite(demon.CONSOLE_ERROR, "sspstatus takes no arguments")
         return
@@ -110,6 +125,11 @@ def sspstatus(demonID, *params):
 
 def ssplog(demonID, *params):
     demon = Demon(demonID)
+
+    if demon.ProcessArch == "x86":
+        demon.ConsoleWrite(demon.CONSOLE_ERROR, "ssplog BOF is x64-only")
+        return
+
     if len(params) > 0:
         demon.ConsoleWrite(demon.CONSOLE_ERROR, "ssplog takes no arguments")
         return

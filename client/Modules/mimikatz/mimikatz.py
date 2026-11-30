@@ -38,6 +38,10 @@ Notes:
 def logonpasswords(demonID, *params):
     demon = Demon(demonID)
 
+    if demon.ProcessArch == "x86":
+        demon.ConsoleWrite(demon.CONSOLE_ERROR, "logonpasswords BOF is x64-only")
+        return
+
     if len(params) > 0:
         demon.ConsoleWrite(demon.CONSOLE_ERROR, "logonpasswords takes no arguments")
         return
@@ -49,6 +53,11 @@ def logonpasswords(demonID, *params):
 
 def dcsync(demonID, *params):
     demon = Demon(demonID)
+
+    if demon.ProcessArch == "x86":
+        demon.ConsoleWrite(demon.CONSOLE_ERROR, "dcsync BOF is x64-only")
+        return
+
     packer = Packer()
 
     user = ""

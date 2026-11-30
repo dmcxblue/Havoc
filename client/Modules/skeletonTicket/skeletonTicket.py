@@ -27,6 +27,10 @@ Notes:
 def skeletonTicket(demonID, *params):
     demon = Demon(demonID)
 
+    if demon.ProcessArch == "x86":
+        demon.ConsoleWrite(demon.CONSOLE_ERROR, "skeletonTicket BOF is x64-only")
+        return
+
     if not params:
         demon.ConsoleWrite(demon.CONSOLE_ERROR, SKELETONTICKET_HELP)
         return
