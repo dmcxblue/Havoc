@@ -228,12 +228,6 @@ BOOL CoffeeProcessSymbol( PCOFFEE Coffee, LPSTR SymbolName, UINT16 SymbolType, P
     {
         return TRUE;
     }
-    else if ( ! SymbolIsImport( SymbolName ) )
-    {
-        // non-import function defined within the BOF (e.g. bof_printf,
-        // internal_printf). The caller patches the reloc via SymbolSectionAddr.
-        return TRUE;
-    }
 
 SymbolNotFound:
     Package = PackageCreateWithRequestID( DEMON_COMMAND_INLINE_EXECUTE, Coffee->RequestID );
@@ -478,25 +472,12 @@ BOOL CoffeeProcessSections( PCOFFEE Coffee )
             RelocAddr = Coffee->SecMap[ SectionCnt ].Ptr + Coffee->Reloc->VirtualAddress;
             // address where the resolved function address will be stored
             FunMapAddr = Coffee->FunMap + ( FuncCount * sizeof( PVOID ) );
-            // the address of the section where the symbol is stored
-            SymbolSectionAddr = Coffee->SecMap[ Symbol->SectionNumber - 1 ].Ptr;
             // type of the symbol
             SymbolType = Symbol->Type;
 
-            // COFF symbols with SectionNumber > 0 are defined inside this BOF
-            // (function OR data). Skip DFR lookup and let the FuncPtr == NULL
-            // branches below patch the reloc with SymbolSectionAddr + addend.
-            // Without this, cross-TU function calls emitted by `ld -r` (e.g.
-            // the mimikatz port's shim/CRT helpers) fail as "Symbol not found"
-            // because CoffeeProcessSymbol only accepts internal DATA symbols.
-            //
-            // Also fold in Symbol->Value: for a function (or data) at non-zero
-            // offset inside its section, the section base is not the symbol's
-            // address — the offset within the section must be added. Without
-            // this every intra-object call to a non-first function jumps to
-            // the section base instead of the target (infinite recursion).
             if ( Symbol->SectionNumber > 0 )
             {
+                SymbolSectionAddr = Coffee->SecMap[ Symbol->SectionNumber - 1 ].Ptr;
                 FuncPtr           = NULL;
                 SymbolSectionAddr = ( PVOID ) ( U_PTR( SymbolSectionAddr ) + Symbol->Value );
             }
