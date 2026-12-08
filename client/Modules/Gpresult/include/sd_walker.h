@@ -1,6 +1,10 @@
 #ifndef SD_WALKER_H
 #define SD_WALKER_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /*
  * DACL walking + caller-token SID matching for `gpresult domain`.
  * Works on raw self-relative security descriptors straight from LDAP
@@ -44,5 +48,9 @@ typedef void (*AceHitFn)(void* ctx, unsigned long mask, int aceType,
  * ACEs, or -1 if the SD carries no readable DACL.
  */
 int SdWalkDacl(const void* sdSelfRel, const TokenSidSet* toks, AceHitFn cb, void* ctx);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* SD_WALKER_H */

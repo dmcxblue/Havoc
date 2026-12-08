@@ -1,6 +1,10 @@
 #ifndef GPO_RIGHTS_TABLE_H
 #define GPO_RIGHTS_TABLE_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /*
  * ACCESS_MASK (+ optional ObjectType GUID) → human-readable label,
  * severity tag and abuse hint, per ACL surface.
@@ -41,5 +45,9 @@ void ClassifyAce(const ClassCtx* c, ClassOut* out);
 
 /* schema-ID-GUID → attribute name; NULL when unknown */
 const char* GuidToAttrName(const char* guid);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* GPO_RIGHTS_TABLE_H */

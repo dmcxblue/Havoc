@@ -1,6 +1,10 @@
 #ifndef LDAP_HELPER_H
 #define LDAP_HELPER_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /*
  * LDAP plumbing for the `gpresult domain` sweep.
  *
@@ -76,5 +80,9 @@ berval_t** LdapGetBervals(void* ld, void* entry, const char* attr);
 void LdapFreeBervals(berval_t** vals);
 char* LdapEntryDn(void* ld, void* entry);
 void  LdapFreeDn(char* dn);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* LDAP_HELPER_H */
