@@ -209,6 +209,16 @@ PyObject* DemonClass_Shell( PPyDemonClass self, PyObject *args )
 // loaded script's directory so modules work regardless of the client's CWD.
 static QString ResolveScriptAssetPath( const QString& Path )
 {
+    if ( QFileInfo( Path ).isAbsolute() && QFileInfo::exists( Path ) )
+        return Path;
+
+    if ( ! HavocX::Teamserver.RunningScriptDir.empty() )
+    {
+        auto Resolved = QDir( QString::fromStdString( HavocX::Teamserver.RunningScriptDir ) ).filePath( Path );
+        if ( QFileInfo::exists( Resolved ) )
+            return Resolved;
+    }
+
     if ( QFileInfo::exists( Path ) )
         return Path;
 

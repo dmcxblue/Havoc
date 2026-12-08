@@ -2514,6 +2514,7 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
                                 spdlog::debug( "Set current path to {}", Command.Path );
                                 std::filesystem::current_path( Command.Path );
                             }
+                            HavocX::Teamserver.RunningScriptDir = Command.Path;
                             spdlog::debug( "execute script command:{}", Command.Command );
 
                             // First arg is the DemonID
@@ -2525,6 +2526,7 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
 
                             Return = PyObject_CallObject( ( PyObject* ) Command.Function, FuncArgs );
 
+                            HavocX::Teamserver.RunningScriptDir.clear();
                             if ( ! Path.empty() )
                             {
                                 spdlog::debug( "Set path back to {}", Path );
@@ -2610,6 +2612,7 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
                             spdlog::debug( "Set current path to {}", Command.Path );
                             std::filesystem::current_path( Command.Path );
                         }
+                        HavocX::Teamserver.RunningScriptDir = Command.Path;
 
                         spdlog::debug( "execute script command: {}", Command.Command );
 
@@ -2622,6 +2625,7 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
 
                         Return = PyObject_CallObject( ( PyObject* ) Command.Function, FuncArgs );
 
+                        HavocX::Teamserver.RunningScriptDir.clear();
                         if ( ! Path.empty() )
                         {
                             spdlog::debug( "Set path back to {}", Path );
@@ -2879,6 +2883,7 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
                                     spdlog::debug( "Set current path to {}", Command.Path );
                                     std::filesystem::current_path( Command.Path );
                                 }
+                                HavocX::Teamserver.RunningScriptDir = Command.Path;
 
                                 // First arg is the DemonID
                                 PyTuple_SetItem( FuncArgs, 0, PyUnicode_FromString( this->DemonID.toStdString().c_str() ) );
@@ -2889,6 +2894,7 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
 
                                 Return = PyObject_CallObject( ( PyObject* ) Command.Function, FuncArgs );
 
+                                HavocX::Teamserver.RunningScriptDir.clear();
                                 if ( ! Path.empty() )
                                 {
                                     spdlog::debug( "Set path back to {}", Path );

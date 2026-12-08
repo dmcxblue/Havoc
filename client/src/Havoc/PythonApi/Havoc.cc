@@ -26,6 +26,7 @@ namespace PythonAPI::Havoc
             { "RegisterCommand",  ( PyCFunction ) PythonAPI::Havoc::Core::RegisterCommand, METH_VARARGS | METH_KEYWORDS, "register a command/alias" },
             { "RegisterModule",   PythonAPI::Havoc::Core::RegisterModule,                  METH_VARARGS,                 "register a module"        },
             { "RegisterCallback", PythonAPI::Havoc::Core::RegisterCallback,                METH_VARARGS,                 "register a callback"      },
+            { "GetScriptDir",    PythonAPI::Havoc::Core::GetScriptDir,                   METH_NOARGS,                  "get directory of the currently loading script" },
 
             { NULL, NULL, 0, NULL }
     };
@@ -345,4 +346,18 @@ PyObject* PythonAPI::Havoc::Core::RegisterCallback( PyObject *self, PyObject *ar
     Py_XINCREF( Callback );
 
     Py_RETURN_NONE;
+}
+
+PyObject* PythonAPI::Havoc::Core::GetScriptDir( PyObject *self, PyObject *args )
+{
+    auto Path = HavocX::Teamserver.LoadingScript;
+
+    if ( Path.empty() )
+        return PyUnicode_FromString( "" );
+
+    auto Pos = Path.find_last_of( "/\\" );
+    if ( Pos != std::string::npos )
+        Path = Path.substr( 0, Pos );
+
+    return PyUnicode_FromString( Path.c_str() );
 }

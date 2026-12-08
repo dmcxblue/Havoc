@@ -277,6 +277,7 @@ namespace HavocNamespace
             QJsonDocument DemonConfig;
             QStringList   IpAddresses;
             std::string   LoadingScript;
+            std::string   RunningScriptDir;
 
             UserInterface::Widgets::TeamserverTabSession* TabSession;
         } ConnectionInfo;
