@@ -239,7 +239,9 @@ PyObject* PythonAPI::Havoc::Core::RegisterCommand( PyObject *self, PyObject *arg
         if ( ( c.Command == RCommand.Command ) && ( c.Module == RCommand.Module ) && ( c.Agent == RCommand.Agent ) )
         {
             spdlog::debug( "Command already exists: [Module: {}] [Command: {}]", RCommand.Module, RCommand.Command );
+            Py_XDECREF( (PyObject*) HavocX::Teamserver.RegisteredCommands[ i ].Function );
             HavocX::Teamserver.RegisteredCommands[ i ] = RCommand;
+            Py_XINCREF( (PyObject*) RCommand.Function );
 
             Py_RETURN_NONE;
         }
