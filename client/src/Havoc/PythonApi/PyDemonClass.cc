@@ -263,6 +263,10 @@ PyObject* DemonClass_InlineExecute( PPyDemonClass self, PyObject *args )
 
     auto ResolvedPath = ResolveScriptAssetPath( QString( Path ) );
 
+    spdlog::info( "[BOF-DEBUG] InlineExecute: requested='{}' resolved='{}' scriptdir='{}'",
+                  Path, ResolvedPath.toStdString(),
+                  HavocX::Teamserver.RunningScriptDir );
+
     for ( auto& Sessions : HavocX::Teamserver.Sessions )
     {
         if ( Sessions.Name.compare( self->DemonID ) == 0 )
@@ -274,6 +278,10 @@ PyObject* DemonClass_InlineExecute( PPyDemonClass self, PyObject *args )
             }
             else
             {
+                auto FileContent = FileRead( ResolvedPath );
+                spdlog::info( "[BOF-DEBUG] Sending BOF: path='{}' size={} bytes",
+                              ResolvedPath.toStdString(), FileContent.size() );
+
                 auto ArgSize       = PyBytes_GET_SIZE( PyArgBytes );
                 auto ObjArgs       = PyBytes_AS_STRING( PyArgBytes );
                 auto ArgsByteArray = QByteArray( ObjArgs, ArgSize );
