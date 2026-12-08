@@ -202,7 +202,11 @@ bool Packager::DispatchInitConnection( Util::Packager::PPackage Package )
                         Resolved = Entry;
                     }
 
-                    ScriptManager::AddScript( Resolved );
+                    if ( ScriptManager::AddScript( Resolved ) )
+                    {
+                        if ( HavocApplication->dbManager && ! HavocApplication->dbManager->CheckScript( Resolved ) )
+                            HavocApplication->dbManager->AddScript( Resolved );
+                    }
                 }
 
                 HavocApplication->Start();
