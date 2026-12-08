@@ -1,7 +1,9 @@
-from havoc import Demon, RegisterCommand
+from havoc import Demon, RegisterCommand, GetScriptDir
 import json
 import re
 import os
+
+SCRIPT_DIR = GetScriptDir()
 
 def ipconfig_with_callback( demonID, callback, *params ):
     demon  : Demon  = None
@@ -598,7 +600,7 @@ def processes_info(bof_output):
         proctypes = ['browser', 'interesting', 'defensive']
         for proctype in proctypes:
             info[proctype] = {}
-            with open(os.path.join(os.path.dirname(os.path.realpath('__file__')), 'client/Modules/Bofbelt/', f'{proctype}.json')) as f:
+            with open(os.path.join(SCRIPT_DIR, f'{proctype}.json')) as f:
                 j = json.load(f)
             for type_example in j:
                 for proc in info['names']:

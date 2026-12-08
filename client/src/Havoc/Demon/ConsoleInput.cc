@@ -2510,12 +2510,15 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
 
                             if ( ! Command.Path.empty() )
                             {
-                                Path = std::filesystem::current_path();
-                                spdlog::debug( "Set current path to {}", Command.Path );
-                                std::filesystem::current_path( Command.Path );
+                                try {
+                                    Path = std::filesystem::current_path();
+                                    std::filesystem::current_path( Command.Path );
+                                } catch ( const std::filesystem::filesystem_error& e ) {
+                                    spdlog::warn( "Could not chdir to {}: {}", Command.Path, e.what() );
+                                    Path.clear();
+                                }
                             }
                             HavocX::Teamserver.RunningScriptDir = Command.Path;
-                            spdlog::debug( "execute script command:{}", Command.Command );
 
                             // First arg is the DemonID
                             PyTuple_SetItem( FuncArgs, 0, PyUnicode_FromString( this->DemonID.toStdString().c_str() ) );
@@ -2529,8 +2532,8 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
                             HavocX::Teamserver.RunningScriptDir.clear();
                             if ( ! Path.empty() )
                             {
-                                spdlog::debug( "Set path back to {}", Path );
-                                std::filesystem::current_path( Path );
+                                try { std::filesystem::current_path( Path ); }
+                                catch ( ... ) { }
                             }
 
                             if ( Return == nullptr && PyErr_Occurred() )
@@ -2610,13 +2613,15 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
 
                         if ( ! Command.Path.empty() )
                         {
-                            Path = std::filesystem::current_path();
-                            spdlog::debug( "Set current path to {}", Command.Path );
-                            std::filesystem::current_path( Command.Path );
+                            try {
+                                Path = std::filesystem::current_path();
+                                std::filesystem::current_path( Command.Path );
+                            } catch ( const std::filesystem::filesystem_error& e ) {
+                                spdlog::warn( "Could not chdir to {}: {}", Command.Path, e.what() );
+                                Path.clear();
+                            }
                         }
                         HavocX::Teamserver.RunningScriptDir = Command.Path;
-
-                        spdlog::debug( "execute script command: {}", Command.Command );
 
                         // First arg is the DemonID
                         PyTuple_SetItem( FuncArgs, 0, PyUnicode_FromString( this->DemonID.toStdString().c_str() ) );
@@ -2630,8 +2635,8 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
                         HavocX::Teamserver.RunningScriptDir.clear();
                         if ( ! Path.empty() )
                         {
-                            spdlog::debug( "Set path back to {}", Path );
-                            std::filesystem::current_path( Path );
+                            try { std::filesystem::current_path( Path ); }
+                            catch ( ... ) { }
                         }
 
                         if ( Return == nullptr && PyErr_Occurred() )
@@ -2883,9 +2888,13 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
 
                                 if ( ! Command.Path.empty() )
                                 {
-                                    Path = std::filesystem::current_path();
-                                    spdlog::debug( "Set current path to {}", Command.Path );
-                                    std::filesystem::current_path( Command.Path );
+                                    try {
+                                        Path = std::filesystem::current_path();
+                                        std::filesystem::current_path( Command.Path );
+                                    } catch ( const std::filesystem::filesystem_error& e ) {
+                                        spdlog::warn( "Could not chdir to {}: {}", Command.Path, e.what() );
+                                        Path.clear();
+                                    }
                                 }
                                 HavocX::Teamserver.RunningScriptDir = Command.Path;
 
@@ -2901,8 +2910,8 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
                                 HavocX::Teamserver.RunningScriptDir.clear();
                                 if ( ! Path.empty() )
                                 {
-                                    spdlog::debug( "Set path back to {}", Path );
-                                    std::filesystem::current_path( Path );
+                                    try { std::filesystem::current_path( Path ); }
+                                    catch ( ... ) { }
                                 }
 
                                 if ( Return == nullptr && PyErr_Occurred() )
