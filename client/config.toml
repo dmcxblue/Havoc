@@ -44,4 +44,6 @@ files = [
   "client/Modules/SSPMon/SSPMon.py",
   "client/Modules/skeletonTicket/skeletonTicket.py",
   "client/Modules/LapsRead/lapsread.py",
-  "client/Modules/BrowserData/browserdata.py"]
+  "client/Modules/BrowserData/browserdata.py",
+  "client/Modules/asreproast/asreproast.py",
+  "client/Modules/mimidrv/mimidrv.py"]

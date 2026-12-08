@@ -1,6 +1,9 @@
-from havoc import Demon, RegisterCommand
+from havoc import Demon, RegisterCommand, GetScriptDir
+import os
 import re
 import time
+
+SCRIPT_DIR = GetScriptDir()
 
 def is_full_path(path):
     return re.match(r'^[a-zA-Z]:\\', path) is not None
@@ -345,7 +348,7 @@ def nanodump_ppl_dump_parse_params(demon, params):
     dump_path = ''
     dup = False
 
-    with open(f'bin/nanodump_ppl_dump.{demon.ProcessArch}.dll', 'rb') as f:
+    with open(os.path.join(SCRIPT_DIR, f'bin/nanodump_ppl_dump.{demon.ProcessArch}.dll'), 'rb') as f:
         dll = f.read()
     if len(dll) == 0:
         demon.ConsoleWrite( demon.CONSOLE_ERROR, "could not read dll file" )
@@ -449,7 +452,7 @@ def nanodump_ppl_medic(demonID, *params):
         demon.ConsoleWrite( demon.CONSOLE_ERROR, "Nanodump does not support WoW64" )
         return False
 
-    with open(f'bin/nanodump_ppl_medic.{demon.ProcessArch}.dll', 'rb') as f:
+    with open(os.path.join(SCRIPT_DIR, f'bin/nanodump_ppl_medic.{demon.ProcessArch}.dll'), 'rb') as f:
         dll = f.read()
     if len(dll) == 0:
         demon.ConsoleWrite( demon.CONSOLE_ERROR, "could not read dll file" )
@@ -601,7 +604,7 @@ def nanodump_ssp(demonID, *params):
         return False
 
     if load_path == '':
-        with open(f'bin/nanodump_ssp.{demon.ProcessArch}.dll', 'rb') as f:
+        with open(os.path.join(SCRIPT_DIR, f'bin/nanodump_ssp.{demon.ProcessArch}.dll'), 'rb') as f:
             nanodump_ssp_dll = f.read()
         if len(nanodump_ssp_dll) == 0:
             demon.ConsoleWrite( demon.CONSOLE_ERROR, "could not read dll file" )
