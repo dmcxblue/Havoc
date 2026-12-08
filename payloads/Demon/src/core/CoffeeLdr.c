@@ -224,9 +224,14 @@ BOOL CoffeeProcessSymbol( PCOFFEE Coffee, LPSTR SymbolName, UINT16 SymbolType, P
         *pFuncAddr = &Instance;
         return TRUE;
     }
-    else if ( SymbolType != SYMBOL_IS_A_FUNCTION)
+    else if ( SymbolType != SYMBOL_IS_A_FUNCTION )
     {
-        // TODO: should we also fail if the symbol is not a function?
+        return TRUE;
+    }
+    else if ( ! SymbolIsImport( SymbolName ) )
+    {
+        // non-import function defined within the BOF (e.g. bof_printf,
+        // internal_printf). The caller patches the reloc via SymbolSectionAddr.
         return TRUE;
     }
 
