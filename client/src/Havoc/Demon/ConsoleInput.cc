@@ -2534,6 +2534,8 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
                             for ( u32 i = 2; i < InputCommands.size(); i++ )
                                 PyTuple_SetItem( FuncArgs, i - 1, PyUnicode_FromString( InputCommands[ i ].toStdString().c_str() ) );
 
+                            DemonConsole->DemonCommands->BufferedMessages.clear();
+
                             Return = PyObject_CallObject( ( PyObject* ) Command.Function, FuncArgs );
 
                             HavocX::Teamserver.RunningScriptDir.clear();
@@ -2547,6 +2549,7 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
                             {
                                 PyErr_PrintEx(0);
                                 PyErr_Clear();
+                                PrintModuleCachedMessages();
                                 DemonConsole->TaskError( "Failed to execute " + InputCommands[ 0 ] + " " + InputCommands[ 1 ] + ". Python module failed" );
                                 Py_CLEAR( FuncArgs );
                                 return false;
@@ -2639,6 +2642,8 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
                         for ( u32 i = 1; i < InputCommands.size(); i++ )
                             PyTuple_SetItem( FuncArgs, i, PyUnicode_FromString( InputCommands[ i ].toStdString().c_str() ) );
 
+                        DemonConsole->DemonCommands->BufferedMessages.clear();
+
                         Return = PyObject_CallObject( ( PyObject* ) Command.Function, FuncArgs );
 
                         HavocX::Teamserver.RunningScriptDir.clear();
@@ -2652,6 +2657,7 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
                         {
                             PyErr_PrintEx(0);
                             PyErr_Clear();
+                            PrintModuleCachedMessages();
                             DemonConsole->TaskError( "Failed to execute " + InputCommands[ 0 ] + ". Python module failed" );
                             Py_CLEAR( FuncArgs );
                             return false;
@@ -2942,6 +2948,7 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
 
                                         for ( auto& message : DemonConsole->DemonCommands->BufferedMessages )
                                             DemonConsole->Console->append( message );
+                                        DemonConsole->DemonCommands->BufferedMessages.clear();
                                     }
 
                                     DemonConsole->TaskError( "Failed to execute " + InputCommands[ 0 ] );
