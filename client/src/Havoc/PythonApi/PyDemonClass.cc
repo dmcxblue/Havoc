@@ -263,9 +263,9 @@ PyObject* DemonClass_InlineExecute( PPyDemonClass self, PyObject *args )
 
     auto ResolvedPath = ResolveScriptAssetPath( QString( Path ) );
 
-    spdlog::info( "[BOF-DEBUG] InlineExecute: requested='{}' resolved='{}' scriptdir='{}'",
-                  Path, ResolvedPath.toStdString(),
-                  HavocX::Teamserver.RunningScriptDir );
+    fprintf( stderr, "[BOF-DEBUG] InlineExecute: requested='%s' resolved='%s' scriptdir='%s'\n",
+             Path, ResolvedPath.toStdString().c_str(),
+             HavocX::Teamserver.RunningScriptDir.c_str() );
 
     for ( auto& Sessions : HavocX::Teamserver.Sessions )
     {
@@ -279,8 +279,8 @@ PyObject* DemonClass_InlineExecute( PPyDemonClass self, PyObject *args )
             else
             {
                 auto FileContent = FileRead( ResolvedPath );
-                spdlog::info( "[BOF-DEBUG] Sending BOF: path='{}' size={} bytes",
-                              ResolvedPath.toStdString(), FileContent.size() );
+                fprintf( stderr, "[BOF-DEBUG] Sending BOF: path='%s' size=%d bytes\n",
+                         ResolvedPath.toStdString().c_str(), FileContent.size() );
 
                 auto ArgSize       = PyBytes_GET_SIZE( PyArgBytes );
                 auto ObjArgs       = PyBytes_AS_STRING( PyArgBytes );
