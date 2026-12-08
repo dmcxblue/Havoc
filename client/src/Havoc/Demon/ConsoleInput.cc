@@ -243,6 +243,8 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
         }
     }
 
+    spdlog::info( "[dispatch] IsDemonAgent={} MagicValue=0x{:x} cmd='{}'", IsDemonAgent, MagicValue, commandline.toStdString() );
+
     if ( IsDemonAgent )
     {
         if ( InputCommands[ 0 ].compare( "help" ) == 0 )
@@ -2469,6 +2471,11 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
 
             auto FoundCommand = false;
 
+            spdlog::info( "[dispatch] input[0]='{}' input[1]='{}' RegisteredCommands.size={}",
+                InputCommands[0].toStdString(),
+                InputCommands.size() > 1 ? InputCommands[1].toStdString() : std::string("<none>"),
+                HavocX::Teamserver.RegisteredCommands.size() );
+
             // check for registered commands
             for ( auto& Command : HavocX::Teamserver.RegisteredCommands )
             {
@@ -2498,7 +2505,7 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
                         PyObject* Return   = nullptr;
                         auto      Path     = std::string();
 
-                        spdlog::debug( "Found module: {} {}", Command.Module.c_str(), Command.Command.c_str() );
+                        spdlog::info( "[dispatch] MATCHED module='{}' command='{}' path='{}'", Command.Module, Command.Command, Command.Path );
 
                         if ( Send )
                         {
@@ -2599,6 +2606,8 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
                 /* Alright it's a command i hope ? Check if command is matching */
                 else if ( InputCommands[ 0 ].compare( Command.Command.c_str() ) == 0 && Command.Module.length() == 0 )
                 {
+                    spdlog::info( "[dispatch] MATCHED standalone command='{}' path='{}'", Command.Command, Command.Path );
+
                     PyObject* FuncArgs = PyTuple_New( InputCommands.size() );
                     PyObject* Return   = NULL;
                     auto      Path     = std::string();
@@ -2702,6 +2711,7 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
 
             if ( ! FoundCommand )
             {
+                spdlog::info( "[dispatch] NO MATCH for '{}'", commandline.toStdString() );
                 CONSOLE_ERROR( "Command/Module not found: " + commandline )
             }
 

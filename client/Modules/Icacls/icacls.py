@@ -1,6 +1,7 @@
 from havoc import Demon, RegisterCommand, RegisterModule
 
 def icacls( demonID, *params ):
+    import sys; print(f"[TRACE] icacls handler called, params={params}", file=sys.stderr, flush=True)
     TaskID : str    = None
     demon  : Demon  = None
     packer = Packer()

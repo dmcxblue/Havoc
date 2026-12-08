@@ -4,6 +4,7 @@ BOF_PATH = "bin/PrivKitAll.x64.o"
 
 def _make_check( check_id, desc ):
     def handler( demonID, *param ):
+        import sys; print(f"[TRACE] privkit handler called, check_id={check_id}, desc={desc}", file=sys.stderr, flush=True)
         TaskID : str = None
         demon  : Demon = None
         packer = Packer()
