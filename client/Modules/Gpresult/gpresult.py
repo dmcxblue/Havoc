@@ -22,7 +22,7 @@ Wire: int mode (0=all, 1=user, 2=computer); mode 3 carries a second int
 
 from havoc import Demon, RegisterCommand
 
-BOF_PATH = "bin/gpresult.x64.o"
+_BOF_PATH = "bin/gpresult.x64.o"
 
 MODE_ALL      = 0
 MODE_USER     = 1
@@ -54,7 +54,7 @@ def gpresult_cmd(demonID, *params):
 
         TaskID = demon.ConsoleWrite(demon.CONSOLE_TASK,
                                     "Tasked demon to run gpresult domain (GPO ACE sweep)")
-        demon.InlineExecute(TaskID, "go", BOF_PATH, packer.getbuffer(), False)
+        demon.InlineExecute(TaskID, "go", _BOF_PATH, packer.getbuffer(), False)
         return TaskID
 
     if len(params) > 1:
@@ -76,7 +76,7 @@ def gpresult_cmd(demonID, *params):
     packer.addint(mode)
 
     TaskID = demon.ConsoleWrite(demon.CONSOLE_TASK, "Tasked demon to run gpresult (RSOP)")
-    demon.InlineExecute(TaskID, "go", BOF_PATH, packer.getbuffer(), False)
+    demon.InlineExecute(TaskID, "go", _BOF_PATH, packer.getbuffer(), False)
     return TaskID
 
 

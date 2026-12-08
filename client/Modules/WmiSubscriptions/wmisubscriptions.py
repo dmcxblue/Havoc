@@ -26,7 +26,7 @@ Wire (all strings are UTF-16LE via addWstr):
 
 from havoc import Demon, RegisterCommand, RegisterModule
 
-BOF_PATH = "bin/wmisubscriptions.x64.o"
+_BOF_PATH = "bin/wmisubscriptions.x64.o"
 
 MODE_LIST   = 0
 MODE_CREATE = 1
@@ -179,7 +179,7 @@ def _cmd_list(demonID, *params):
     packer.addint(MODE_LIST)
     TaskID = demon.ConsoleWrite(demon.CONSOLE_TASK,
                                 "Tasked demon to list WMI event subscriptions")
-    demon.InlineExecute(TaskID, "go", BOF_PATH, packer.getbuffer(), False)
+    demon.InlineExecute(TaskID, "go", _BOF_PATH, packer.getbuffer(), False)
     return TaskID
 
 
@@ -189,7 +189,7 @@ def _cmd_clean(demonID, *params):
     packer.addint(MODE_CLEAN)
     TaskID = demon.ConsoleWrite(demon.CONSOLE_TASK,
                                 "Tasked demon to remove ALL WMI event subscriptions")
-    demon.InlineExecute(TaskID, "go", BOF_PATH, packer.getbuffer(), False)
+    demon.InlineExecute(TaskID, "go", _BOF_PATH, packer.getbuffer(), False)
     return TaskID
 
 
@@ -280,7 +280,7 @@ def _cmd_create(demonID, *params):
     TaskID = demon.ConsoleWrite(
         demon.CONSOLE_TASK,
         "Tasked demon to create WMI event subscription '%s'" % name)
-    demon.InlineExecute(TaskID, "go", BOF_PATH, packer.getbuffer(), False)
+    demon.InlineExecute(TaskID, "go", _BOF_PATH, packer.getbuffer(), False)
     return TaskID
 
 
@@ -312,7 +312,7 @@ def _cmd_remove(demonID, *params):
     TaskID = demon.ConsoleWrite(
         demon.CONSOLE_TASK,
         "Tasked demon to remove WMI event subscription '%s'" % name)
-    demon.InlineExecute(TaskID, "go", BOF_PATH, packer.getbuffer(), False)
+    demon.InlineExecute(TaskID, "go", _BOF_PATH, packer.getbuffer(), False)
     return TaskID
 
 

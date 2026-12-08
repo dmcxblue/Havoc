@@ -13,7 +13,7 @@ To load: add this file to client/config.toml → [scripts].files
 
 from havoc import Demon, RegisterCommand
 
-BOF_PATH = "bin/bitsadmin.x64.o"
+_BOF_PATH = "bin/bitsadmin.x64.o"
 
 USAGE = (
     "USAGE: BITSADMIN command\n"
@@ -216,7 +216,7 @@ def bitsadmin_cmd(demonID, *params):
         return False
 
     TaskID = demon.ConsoleWrite(demon.CONSOLE_TASK, task)
-    demon.InlineExecute(TaskID, "go", BOF_PATH, packer.getbuffer(), False)
+    demon.InlineExecute(TaskID, "go", _BOF_PATH, packer.getbuffer(), False)
     return TaskID
 
 

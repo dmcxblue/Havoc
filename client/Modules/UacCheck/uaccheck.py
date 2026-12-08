@@ -13,13 +13,13 @@ from havoc import Demon, RegisterCommand, RegisterModule
 
 BOF_PATH = "bin/uaccheck.x64.o"
 
-def _make_check(mode, desc):
+def _make_check(mode, desc, _bof=BOF_PATH):
     def handler(demonID, *params):
         demon  = Demon(demonID)
         packer = Packer()
         TaskID = demon.ConsoleWrite(demon.CONSOLE_TASK, f"Tasked demon: {desc}")
         packer.addint(mode)
-        demon.InlineExecute(TaskID, "go", BOF_PATH, packer.getbuffer(), False)
+        demon.InlineExecute(TaskID, "go", _bof, packer.getbuffer(), False)
         return TaskID
     return handler
 
