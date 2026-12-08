@@ -4,6 +4,7 @@ import (
 	"github.com/spf13/cobra"
 	"os"
 	"os/exec"
+	"path/filepath"
 )
 
 var CobraClient = &cobra.Command{
@@ -13,7 +14,15 @@ var CobraClient = &cobra.Command{
 	RunE: func(cmd *cobra.Command, args []string) error {
 		startMenu()
 
-		client := exec.Command("client/Havoc", args...)
+		exePath, err := os.Executable()
+		if err != nil {
+			return err
+		}
+		exeDir := filepath.Dir(exePath)
+		clientBin := filepath.Join(exeDir, "client", "Havoc")
+
+		client := exec.Command(clientBin, args...)
+		client.Dir = exeDir
 		client.Stdout = os.Stdout
 		client.Stderr = os.Stderr
 

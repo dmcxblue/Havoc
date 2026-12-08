@@ -127,6 +127,7 @@ bool ScriptManager::AddScript( QString Path )
             PyGILState_Release( gstate );
 
             if ( Return != -1 ) {
+                HavocX::Teamserver.LoadingScript = "";
                 return true;
             }
         }

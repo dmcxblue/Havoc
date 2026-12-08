@@ -2584,6 +2584,8 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
                                     },
                             } );
 
+                            PrintModuleCachedMessages();
+
                             Py_CLEAR( Return );
                             Py_CLEAR( FuncArgs );
                         }
@@ -2682,6 +2684,8 @@ auto DemonCommands::DispatchCommand( bool Send, QString TaskID, const QString& c
                                         { "CommandLine", commandline.toStdString() },
                                 },
                         } );
+
+                        PrintModuleCachedMessages();
 
                         Py_CLEAR( Return );
                         Py_CLEAR( FuncArgs );
